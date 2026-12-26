@@ -2,22 +2,13 @@
 
 ## Project Overview
 
-Designed and deployed an enterprise-style Hybrid Identity and Access
-Management (IAM) environment integrating Windows Server Active Directory
-Domain Services (AD DS) with Microsoft Entra ID through Microsoft Entra
-Connect Sync.
+Designed and deployed an enterprise-style Hybrid Identity and Access Management (IAM) environment integrating Windows Server Active Directory Domain Services (AD DS) with Microsoft Entra ID through Microsoft Entra Connect Sync.
 
-This project simulates how organizations manage employee identities,
-authentication, access permissions, and account recovery across
-traditional on-premises and cloud-based environments.
+This project simulates how organizations manage employee identities, authentication, access permissions, and account recovery across traditional on-premises and cloud-based environments.
 
-The lab incorporates multifactor authentication (MFA), Conditional Access,
-Password Hash Synchronization (PHS), Self-Service Password Reset (SSPR),
-hybrid password writeback, and employee identity lifecycle management.
+The lab incorporates multifactor authentication (MFA), Conditional Access, Password Hash Synchronization (PHS), Self-Service Password Reset (SSPR), hybrid password writeback, and employee identity lifecycle management.
 
-The infrastructure is hosted in Microsoft Azure and incorporates
-principles of Zero Trust, least privilege, defense in depth, and
-centralized identity administration.
+The infrastructure is hosted in Microsoft Azure and incorporates principles of Zero Trust, least privilege, defense in depth, and centralized identity administration.
 
 ---
 
@@ -28,7 +19,8 @@ centralized identity administration.
 ### Architecture Documentation
 
 - [Detailed Architecture Documentation](ARCHITECTURE.md)
-- [Architecture Documentation PDF](Documentation/Hybrid-IAM-Architecture.pdf)
+- [Architecture Documentation PDF](Documentaion/Hybrid-IAM-Architecture.pdf)
+- [Additional Architecture Screenshots](Screenshots/11-Architecture/)
 
 ### Infrastructure Components
 
@@ -58,8 +50,7 @@ centralized identity administration.
 - Configure Password Hash Synchronization.
 - Implement multifactor authentication.
 - Implement Conditional Access policies.
-- Configure Self-Service Password Reset.
-- Configure hybrid password writeback.
+- Configure Self-Service Password Reset and hybrid password writeback.
 - Simulate employee onboarding and offboarding.
 - Validate security controls through authentication and audit logs.
 
@@ -75,6 +66,7 @@ centralized identity administration.
 | Network Security Groups | Network access restrictions |
 | Windows Server | Enterprise identity infrastructure |
 | Active Directory | User and group administration |
+| Group Policy | Centralized Windows configuration |
 | DNS | Domain name resolution |
 | Microsoft Entra ID | Cloud identity management |
 | Microsoft Entra Connect Sync | Hybrid identity synchronization |
@@ -92,23 +84,23 @@ centralized identity administration.
 
 | Phase | Implementation | Screenshot Documentation |
 |---|---|---|
-| 01 | Azure Infrastructure Deployment | [View Screenshots](Screenshots/01-Azure-Setup/) |
-| 02 | Active Directory Configuration | [View Screenshots](Screenshots/02-/) |
-| 03 | Users and Security Groups | [View Screenshots](Screenshots/03-/) |
-| 04 | Microsoft Entra Tenant Configuration | [View Screenshots](Screenshots/04-/) |
-| 05 | Microsoft Entra Connect Deployment | [View Screenshots](Screenshots/05-/) |
-| 06 | Hybrid Identity Synchronization | [View Screenshots](Screenshots/06-/) |
+| 01 | Azure Setup | [View Screenshots](Screenshots/01-Azure-Setup/) |
+| 02 | Windows Server | [View Screenshots](Screenshots/02-Windows-Server/) |
+| 03 | Active Directory | [View Screenshots](Screenshots/03-Active%20Directory/) |
+| 04 | Users and Groups | [View Screenshots](Screenshots/04-Users-and-Groups/) |
+| 05 | Group Policy | [View Screenshots](Screenshots/05-Group-Policy/) |
+| 06 | Entra Connect and Hybrid Identity Synchronization | [View Screenshots](Screenshots/06-Entra-Connect/) |
 | 07 | Multifactor Authentication | [View Screenshots](Screenshots/07-MFA/) |
 | 08 | Conditional Access | [View Screenshots](Screenshots/08-Conditional-Access/) |
 | 09 | Self-Service Password Reset | [View Screenshots](Screenshots/09-SSPR/) |
 | 10 | End-to-End Testing | [View Screenshots](Screenshots/10-Testing/) |
 | 11 | Architecture | [View Screenshots](Screenshots/11-Architecture/) |
+
 ---
 
 ## Phase 1 — Azure Infrastructure Deployment
 
-Deployed the Windows Server infrastructure required to support a
-hybrid identity environment.
+Deployed the infrastructure required to support a hybrid identity environment.
 
 ### Implementation
 
@@ -116,19 +108,28 @@ hybrid identity environment.
 - Configured Azure virtual networking.
 - Configured Network Security Groups.
 - Established private communication between virtual machines.
-- Configured administrative RDP access with trusted source IP
-  restrictions.
-- Established the network foundation for Active Directory and
-  Microsoft Entra Connect.
+- Configured administrative RDP access with trusted source IP restrictions.
+- Established the network foundation for Active Directory and Microsoft Entra Connect.
 
-[View Azure Infrastructure Screenshots](screenshots/01-Azure-Infrastructure/)
+[View Azure Infrastructure Screenshots](Screenshots/01-Azure-Setup/)
 
 ---
 
-## Phase 2 — Active Directory Configuration
+## Phase 2 — Windows Server Configuration
 
-Configured Active Directory Domain Services to establish a centralized
-identity management environment.
+Prepared the Windows Server virtual machines for directory services and hybrid identity synchronization.
+
+- DC01: dedicated Active Directory and DNS infrastructure.
+- ENTRA01: domain-joined Microsoft Entra Connect Sync server.
+- Configured server networking and DNS for private domain communication.
+
+[View Windows Server Screenshots](Screenshots/02-Windows-Server/)
+
+---
+
+## Phase 3 — Active Directory Configuration
+
+Configured Active Directory Domain Services to establish a centralized identity management environment.
 
 ### Implementation
 
@@ -151,14 +152,13 @@ iamlab.local
     └── DC01
 ```
 
-[View Active Directory Screenshots](screenshots/02-Active-Directory/)
+[View Active Directory Screenshots](Screenshots/03-Active%20Directory/)
 
 ---
 
-## Phase 3 — Users and Security Groups
+## Phase 4 — Users and Security Groups
 
-Created a simulated corporate directory containing employee identities
-and role-based security groups.
+Created a simulated corporate directory containing employee identities and role-based security groups.
 
 ### Implementation
 
@@ -167,7 +167,7 @@ and role-based security groups.
 - Created security groups.
 - Assigned employees to appropriate groups.
 - Organized directory objects within organizational units.
-- Verified account status and group memberships.
+- Reviewed account status and group memberships.
 
 ### Identity Management Principles
 
@@ -177,16 +177,23 @@ and role-based security groups.
 - Separation of administrative responsibilities.
 - Consistent user naming conventions.
 
-[View Users and Security Groups Screenshots](screenshots/03-Users-and-Groups/)
+[View Users and Security Groups Screenshots](Screenshots/04-Users-and-Groups/)
 
 ---
 
-## Phase 4 — Microsoft Entra Tenant Configuration
+## Phase 5 — Group Policy
 
-Configured Microsoft Entra ID as the cloud identity provider for the
-hybrid identity environment.
+Group Policy provides centralized configuration management for domain-joined Windows systems. The accompanying screenshot folder documents the Group Policy portion of the lab.
 
-### Implementation
+[View Group Policy Screenshots](Screenshots/05-Group-Policy/)
+
+---
+
+## Phase 6 — Microsoft Entra Connect and Hybrid Identity Synchronization
+
+Configured Microsoft Entra ID as the cloud identity provider for the hybrid environment and deployed Microsoft Entra Connect Sync on ENTRA01.
+
+### Tenant Configuration
 
 - Established the Microsoft Entra tenant.
 - Configured cloud administrator accounts.
@@ -195,24 +202,13 @@ hybrid identity environment.
 - Updated employee UPNs to support cloud authentication.
 - Reviewed identity security and licensing requirements.
 
-### Domain Configuration
-
 | Component | Domain |
 |---|---|
 | Active Directory | iamlab.local |
 | Microsoft Entra ID | WrightIAMLab.onmicrosoft.com |
 | Alternative UPN Suffix | WrightIAMLab.onmicrosoft.com |
 
-[View Microsoft Entra Tenant Screenshots](screenshots/04-Entra-Tenant/)
-
----
-
-## Phase 5 — Microsoft Entra Connect Deployment
-
-Deployed Microsoft Entra Connect Sync on ENTRA01 to establish
-communication between Active Directory and Microsoft Entra ID.
-
-### Implementation
+### Entra Connect Deployment
 
 - Installed Microsoft Entra Connect Sync.
 - Established the Active Directory connector.
@@ -229,16 +225,7 @@ flowchart LR
     B --> C["Microsoft Entra ID"]
 ```
 
-[View Microsoft Entra Connect Screenshots](screenshots/05-Entra-Connect/)
-
----
-
-## Phase 6 — Hybrid Identity Synchronization
-
-Established hybrid identity synchronization between Active Directory
-and Microsoft Entra ID.
-
-### Implementation
+### Identity Synchronization
 
 - Synchronized Active Directory users to Microsoft Entra ID.
 - Configured cloud-compatible user principal names.
@@ -246,8 +233,6 @@ and Microsoft Entra ID.
 - Configured Password Hash Synchronization.
 - Performed directory synchronization operations.
 - Reviewed synchronization results.
-
-### Synchronization Command
 
 Execute on the Microsoft Entra Connect server:
 
@@ -257,21 +242,17 @@ Start-ADSyncSyncCycle -PolicyType Delta
 
 ### Password Hash Synchronization
 
-Password Hash Synchronization allows users to authenticate to Microsoft
-Entra ID using the same password associated with their Active Directory
-account.
+Password Hash Synchronization allows users to authenticate to Microsoft Entra ID using the same password associated with their Active Directory account.
 
-Further-derived password hashes are synchronized to Microsoft Entra ID.
-Plaintext passwords are not transferred.
+Further-derived password hashes are synchronized to Microsoft Entra ID. Plaintext passwords are not transferred.
 
-[View Identity Synchronization Screenshots](screenshots/06-Identity-Synchronization/)
+[View Microsoft Entra Connect and Identity Synchronization Screenshots](Screenshots/06-Entra-Connect/)
 
 ---
 
 ## Phase 7 — Multifactor Authentication (MFA)
 
-Configured Microsoft Authenticator to strengthen identity verification
-and reduce the risk of unauthorized account access.
+Configured Microsoft Authenticator to strengthen identity verification and reduce the risk of unauthorized account access.
 
 ### Implementation
 
@@ -290,14 +271,13 @@ and reduce the risk of unauthorized account access.
 - Geographic location information.
 - Group-based policy targeting.
 
-[View MFA Configuration Screenshots](screenshots/07-MFA/)
+[View MFA Configuration Screenshots](Screenshots/07-MFA/)
 
 ---
 
 ## Phase 8 — Conditional Access
 
-Designed Conditional Access policies to enforce authentication
-requirements and reduce exposure to legacy authentication.
+Designed Conditional Access policies to enforce authentication requirements and reduce exposure to legacy authentication.
 
 ### Policy 1 — Require Multifactor Authentication
 
@@ -324,7 +304,7 @@ requirements and reduce exposure to legacy authentication.
 
 ### Policy Documentation
 
-![Conditional Access Policies](screenshots/08-Conditional-Access/43-Conditional-Access-Policies-Overview.png)
+![Conditional Access Policies](Screenshots/08-Conditional-Access/Conditional-Access-Policies-Overview.png)
 
 ### Validation Approach
 
@@ -334,14 +314,13 @@ requirements and reduce exposure to legacy authentication.
 - Verify emergency access exclusions before enforcement.
 - Validate protected sign-ins after enabling applicable policies.
 
-[View Conditional Access Screenshots](screenshots/08-Conditional-Access/)
+[View Conditional Access Screenshots](Screenshots/08-Conditional-Access/)
 
 ---
 
 ## Phase 9 — Self-Service Password Reset (SSPR)
 
-Configured Self-Service Password Reset and hybrid password writeback
-to support secure account recovery.
+Configured Self-Service Password Reset and hybrid password writeback to support secure account recovery.
 
 ### Implementation
 
@@ -368,7 +347,7 @@ flowchart TD
 
 ### Password Writeback Configuration
 
-![Password Writeback Configuration](screenshots/09-SSPR/48c-SSPR-On-Premises-Integration.png)
+![Password Writeback Configuration](Screenshots/09-SSPR/SSPR48c-SSPR-On-Premises-Integration.png)
 
 ### Verification Command
 
@@ -379,17 +358,15 @@ Get-ADUser -Identity schen -Properties PasswordLastSet |
 Select-Object Name, SamAccountName, PasswordLastSet
 ```
 
-This command allows administrators to compare Active Directory password
-timestamps before and after a cloud-initiated password reset.
+This command allows administrators to compare Active Directory password timestamps before and after a cloud-initiated password reset.
 
-[View SSPR Screenshots](screenshots/09-SSPR/)
+[View SSPR Screenshots](Screenshots/09-SSPR/)
 
 ---
 
 ## Phase 10 — End-to-End Testing
 
-The environment is evaluated through identity lifecycle, authentication,
-access management, and account recovery scenarios.
+The environment is evaluated through identity lifecycle, authentication, access management, and account recovery scenarios.
 
 ### Test Results
 
@@ -412,14 +389,24 @@ access management, and account recovery scenarios.
 - Microsoft Entra audit logs.
 - Conditional Access What If tool.
 
-[View End-to-End Testing Screenshots](screenshots/10-Testing/)
+[View End-to-End Testing Screenshots](Screenshots/10-Testing/)
+
+---
+
+## Phase 11 — Architecture Documentation
+
+The architecture documentation describes infrastructure topology, identity synchronization, security controls, password writeback, design decisions, and limitations.
+
+- [View Architecture Screenshots](Screenshots/11-Architecture/)
+- [Detailed Architecture Documentation](ARCHITECTURE.md)
+- [Architecture Documentation PDF](Documentaion/Hybrid-IAM-Architecture.pdf)
+- [Standalone Architecture Diagram](Diagrams/hybrid-identity-architecture.png)
 
 ---
 
 ## Identity Lifecycle Management
 
-The project incorporates the Joiner-Mover-Leaver (JML) identity
-lifecycle model used within enterprise identity management.
+The project incorporates the Joiner-Mover-Leaver (JML) identity lifecycle model used within enterprise identity management.
 
 ### Joiner — Employee Onboarding
 
@@ -444,9 +431,7 @@ lifecycle model used within enterprise identity management.
 - Verify that new cloud authentication attempts are blocked.
 - Revoke existing cloud sessions.
 
-Disabling an account does not necessarily terminate every existing
-cloud session immediately. Session revocation and token behavior
-must be considered separately.
+Disabling an account does not necessarily terminate every existing cloud session immediately. Session revocation and token behavior must be considered separately.
 
 ---
 
@@ -472,8 +457,7 @@ must be considered separately.
 
 ## PowerShell Administration
 
-PowerShell was utilized to support Active Directory administration,
-identity synchronization, and account validation.
+PowerShell was utilized to support Active Directory administration, identity synchronization, and account validation.
 
 ### Verify Active Directory Users
 
@@ -569,10 +553,8 @@ Select-Object Name, SamAccountName, PasswordLastSet
 - The distinction between MFA registration and MFA enforcement.
 - The importance of delegated service account permissions.
 - The limitations of account disabling and cloud session termination.
-- The value of authentication logs and audit logs when troubleshooting
-  identity-related issues.
-- The importance of validating security controls rather than relying
-  solely on successful configuration.
+- The value of authentication logs and audit logs when troubleshooting identity-related issues.
+- The importance of validating security controls rather than relying solely on successful configuration.
 
 ---
 
@@ -615,8 +597,7 @@ B.S. in Cybersecurity — Kennesaw State University
 
 CompTIA Security+ | CompTIA A+
 
-Interests: Identity and Access Management, Cybersecurity,
-Cloud Security, and Enterprise IT Infrastructure.
+Interests: Identity and Access Management, Cybersecurity, Cloud Security, and Enterprise IT Infrastructure.
 
 GitHub: [mrjetwright](https://github.com/mrjetwright)
 
@@ -624,7 +605,4 @@ GitHub: [mrjetwright](https://github.com/mrjetwright)
 
 ## Disclaimer
 
-This project was developed for educational purposes in a controlled
-lab environment. All employee identities are simulated test accounts.
-Sensitive credentials and authentication secrets are excluded from
-public documentation.
+This project was developed for educational purposes in a controlled lab environment. All employee identities are simulated test accounts. Sensitive credentials and authentication secrets should be excluded from public documentation.
