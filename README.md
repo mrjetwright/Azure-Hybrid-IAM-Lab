@@ -23,12 +23,12 @@ centralized identity administration.
 
 ## Architecture Overview
 
-![Hybrid IAM Architecture](diagrams/hybrid-identity-architecture.png)
+![Hybrid IAM Architecture](Diagrams/hybrid-identity-architecture.png)
 
 ### Architecture Documentation
 
 - [Detailed Architecture Documentation](ARCHITECTURE.md)
-- [Architecture Documentation PDF](documentation/Hybrid-IAM-Architecture.pdf)
+- [Architecture Documentation PDF](Documentation/Hybrid-IAM-Architecture.pdf)
 
 ### Infrastructure Components
 
