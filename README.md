@@ -92,17 +92,17 @@ centralized identity administration.
 
 | Phase | Implementation | Screenshot Documentation |
 |---|---|---|
-| 01 | Azure Infrastructure Deployment | [View Screenshots](screenshots/01-Azure-Infrastructure/) |
-| 02 | Active Directory Configuration | [View Screenshots](screenshots/02-Active-Directory/) |
-| 03 | Users and Security Groups | [View Screenshots](screenshots/03-Users-and-Groups/) |
-| 04 | Microsoft Entra Tenant Configuration | [View Screenshots](screenshots/04-Entra-Tenant/) |
-| 05 | Microsoft Entra Connect Deployment | [View Screenshots](screenshots/05-Entra-Connect/) |
-| 06 | Hybrid Identity Synchronization | [View Screenshots](screenshots/06-Identity-Synchronization/) |
-| 07 | Multifactor Authentication | [View Screenshots](screenshots/07-MFA/) |
-| 08 | Conditional Access | [View Screenshots](screenshots/08-Conditional-Access/) |
-| 09 | Self-Service Password Reset | [View Screenshots](screenshots/09-SSPR/) |
-| 10 | End-to-End Testing | [View Screenshots](screenshots/10-Testing/) |
-
+| 01 | Azure Infrastructure Deployment | [View Screenshots](Screenshots/01-Azure-Setup/) |
+| 02 | Active Directory Configuration | [View Screenshots](Screenshots/02-/) |
+| 03 | Users and Security Groups | [View Screenshots](Screenshots/03-/) |
+| 04 | Microsoft Entra Tenant Configuration | [View Screenshots](Screenshots/04-/) |
+| 05 | Microsoft Entra Connect Deployment | [View Screenshots](Screenshots/05-/) |
+| 06 | Hybrid Identity Synchronization | [View Screenshots](Screenshots/06-/) |
+| 07 | Multifactor Authentication | [View Screenshots](Screenshots/07-MFA/) |
+| 08 | Conditional Access | [View Screenshots](Screenshots/08-Conditional-Access/) |
+| 09 | Self-Service Password Reset | [View Screenshots](Screenshots/09-SSPR/) |
+| 10 | End-to-End Testing | [View Screenshots](Screenshots/10-Testing/) |
+| 11 | Architecture | [View Screenshots](Screenshots/11-Architecture/) |
 ---
 
 ## Phase 1 — Azure Infrastructure Deployment
